@@ -274,4 +274,215 @@ function verificarTermos() {
   );
 }
 
+// funcoes de  Preço e contador
+
+function atualizarPreco() {
+  // numeros errados fica assim ; "—"
+
+  const adultosCertos = validarAdultos(campoAdultos.value) === "";
+  const criancasCertas =validarCriancas(campoCriancas.value, campoAdultos.value) === "";
+
+
+  if (adultosCertos === false || criancasCertas === false) {
+    totalPagar.textContent = "—";
+    return;
+  }
+
+  const adultos = Number(campoAdultos.value);
+
+  const criancas = Number(campoCriancas.value);
+
+  // Preço caso o cliente nao tenah  desconto
+  let total = adultos * PRECO_ADULTO + criancas * PRECO_CRIANCA;
+
+  // 5 ou mais pessoas havera cerca de 10% de desconto 
+  if (adultos + criancas >= 5) {
+    total = total * 0.9;
+  }
+
+  //  arredondar para um número inteiro
+  totalPagar.textContent = Math.round(total);
+}
+
+
+
+
+// lista de inscrições
+
+
+function desenharLista() {
+  // Apagamos tudo o que estava na lista
+  listaInscricoes.textContent = "";
+
+  // inscrição do array vai ter um <li> por ser lista
+  for (let i = 0; i < inscricoes.length; i++) {
+
+    const inscricao = inscricoes[i];
+    const pessoas = inscricao.adultos + inscricao.criancas
+
+    const item = document.createElement("li")
+    
+    item.textContent = inscricao.nome + ": " + pessoas +   " pessoa(s), " + inscricao.data +     ", " +  inscricao.encontro + ", " +inscricao.total + " escudos ";
+     
+
+    // inserir um botao de remover no document
+    const botao = document.createElement("button");
+    botao.type = "button";
+    botao.textContent = "Remover";
+    botao.addEventListener("click", function () {
+      removerInscricao(i);
+    });
+
+    item.appendChild(botao);
+    listaInscricoes.appendChild(item);
+  }
+
+// caso a lista estiver vazia vai ter uma frase de que n tem inscricao, ja consta no html
+
+  if (inscricoes.length === 0) {
+
+    semInscricoes.hidden = false;
+  } else {
+
+    semInscricoes.hidden = true;
+  }
+}
+
+
+// Eventos
+
+
+// enviar o formulário 
+formulario.addEventListener("submit", function (evento) {
+
+  // O formulário n vai ser enviado pq nao temos backend nem nada e por isso usamos o default
+  evento.preventDefault();
+  mensagem.textContent = "";
+
+  // caso clique em enviar todos os erros vao ser expostos de uma só vez caso existam
+  const nomeCerto = verificarNome();
+  const emailCerto = verificarEmail();
+  const telefoneCerto = verificarTelefone();
+  const dataCerta = verificarData();
+  const adultosCertos = verificarAdultos();
+  const criancasCertas = verificarCriancas();
+  const encontroCerto = verificarEncontro();
+  const termosCertos = verificarTermos();
+
+  // se  occorrer erros o browser irá focar no primeiro campo  se vai seguir por ordem até chegar ao final, caso nao tenha erro no primeiro campo vai pro primeiro errdado até o ultimo
+  if (nomeCerto === false) {
+    campoNome.focus();
+    return;
+  }
+  if (emailCerto === false) {
+
+    campoEmail.focus();
+    return;
+  }
+  if (telefoneCerto === false) {
+
+    campoTelefone.focus();
+    return;
+  }
+  if (dataCerta === false) {
+
+    campoData.focus();
+    return;
+  }
+  if (adultosCertos === false) {
+
+    campoAdultos.focus();
+    return;
+  }
+  if (criancasCertas === false) {
+
+    campoCriancas.focus();
+    return;
+  }
+  if (encontroCerto === false) {
+
+    campoEncontro.focus();
+    return;
+  
+  }
+  if (termosCertos === false) {
+
+    campoTermos.focus();
+    return;
+  }
+
+  
+  
+  // gurdando numeros para calcular o total
+  const adultos = Number(campoAdultos.value);
+  const criancas = Number(campoCriancas.value);
+  const total = Number(totalPagar.textContent);
+
+  // os dados dessas inscricoes vao ficar nesse objeto
+  const inscricao = {
+    nome: campoNome.value.trim(),
+    email: campoEmail.value,
+    telefone: campoTelefone.value,
+    data: campoData.value,
+    adultos: adultos,
+    criancas: criancas,
+    encontro: campoEncontro.value,
+    comentarios: campoComentarios.value,
+    total: total,
+  };
+
+  // Acrescentamos ao array e desenhando a lista
+  inscricoes.push(inscricao);
+  desenharLista();
+
+  // Mensagem de sucesso
+  mensagem.textContent =
+    "Obrigado, " + inscricao.nome + "! A inscrição foi registada.";
+
+  // Limpamos o formulário e acertamos o preço e o contador
+  formulario.reset();
+  atualizarPreco();
+  atualizarContador();
+});
+
+// -usar o blur para validar o campo enquanto digita
+campoNome.addEventListener("blur", verificarNome)
+
+campoEmail.addEventListener("blur", verificarEmail)
+
+campoTelefone.addEventListener("blur", verificarTelefone)
+
+campoData.addEventListener("blur", verificarData)
+
+campoAdultos.addEventListener("blur", verificarAdultos)
+
+campoCriancas.addEventListener("blur", verificarCriancas)
+
+campoEncontro.addEventListener("blur", verificarEncontro)
+
+campoTermos.addEventListener("blur", verificarTermos)
+
+
+
+// Adultos e criancas validam e também mudam o preço o tempo todo conforme o cliente agir
+
+campoAdultos.addEventListener("input", function () {
+
+  verificarSeJaTemErro(campoAdultos, verificarAdultos)
+
+  verificarSeJaTemErro(campoCriancas, verificarCriancas)
+  atualizarPreco();
+});
+campoCriancas.addEventListener("input", function () {
+
+  verificarSeJaTemErro(campoCriancas, verificarCriancas)
+
+  verificarSeJaTemErro(campoAdultos, verificarAdultos);
+  atualizarPreco();
+});
+
+// ao abrir a pagina ou recarregar
+atualizarPreco();
+atualizarContador();
+desenharLista();
 
