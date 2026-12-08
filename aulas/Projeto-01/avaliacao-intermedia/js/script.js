@@ -51,13 +51,13 @@ const semInscricoes = document.querySelector("#sem-inscricoes");
 // O array onde guardamos as inscrições
 const inscricoes = [];
 
-// ==========================================================================
-// PASSO 2: Uma função de validação para cada regra
-// Cada função recebe o valor e devolve a mensagem de erro.
-// Se estiver tudo certo, devolve "" (texto vazio).
-// ==========================================================================
 
-// Regra 1: nome com pelo menos 3 letras (trim tira os espaços do início e do fim)
+// Uma função de validação para cada regra
+// Cada função recebe o valor e devolve a mensagem de erro.
+// Se estiver tudo certo, devolve ""
+
+
+//nome com pelo menos 3 letras (trim tira os espaços do início e do fim)
 function validarNome(valor) {
   if (valor.trim().length < 3) {
     return "Escrevam o nome completo (pelo menos 3 letras).";
@@ -65,7 +65,7 @@ function validarNome(valor) {
   return "";
 }
 
-// Regra 2: e-mail
+//email
 function validarEmail(valor) {
   if (valor === "") {
 
@@ -153,7 +153,7 @@ function validarCriancas(valor, valorAdultos) {
   const numero = Number(valor);
   if (!Number.isInteger(numero)) {
 
-    return "O número de crianças tem de ser inteiro (sem vírgulas).";
+    return "O número de crianças tem de ser inteiro .";
   }
   if (numero < 0 || numero > MAXIMO_PESSOAS) {
 
@@ -164,7 +164,7 @@ function validarCriancas(valor, valorAdultos) {
 
     const soma = Number(valorAdultos) + numero;
     if (soma > MAXIMO_PESSOAS) {
-      return "Adultos mais crianças não pode passar de 10 pessoas.";
+      return "Soma de adultos e criancas nao pode passar de 10.";
     }
   }
   return "";
@@ -173,12 +173,12 @@ function validarCriancas(valor, valorAdultos) {
 //ponto de encontro
 function validarEncontro(valor) {
   if (valor === "") {
-    return "Escolha o ponto de encontro.";
+    return "Escolha um ponto de encontro.";
   }
   return "";
 }
 
-// Regra 8: condições (a caixa tem de estar marcada)
+// condições (a caixa tem de estar marcada)
 function validarTermos(marcada) {
   if (marcada === false) {
     return "Têm de aceitar as condições do passeio ou vai ficar.";
@@ -187,7 +187,7 @@ function validarTermos(marcada) {
 }
 
 
-// Mostrar ou apagar o erro de um campo
+
 
 
 // aqui fica  tanto campo, como parágrafo do erro e o texto do erro e ira Devolver true se o campo está certo e false se nao estiver
@@ -274,6 +274,8 @@ function verificarTermos() {
   );
 }
 
+
+
 // funcoes de  Preço e contador
 
 function atualizarPreco() {
@@ -349,7 +351,7 @@ function desenharLista() {
 }
 
 
-// Eventos
+
 
 
 // enviar o formulário 
@@ -359,7 +361,7 @@ formulario.addEventListener("submit", function (evento) {
   evento.preventDefault();
   mensagem.textContent = "";
 
-  // caso clique em enviar todos os erros vao ser expostos de uma só vez caso existam
+  // caso clique em enviar todos os erros vao ser expostos de uma só vez caso existam ,Cada linha executa uma função e guarda o resultado numa variável
   const nomeCerto = verificarNome();
   const emailCerto = verificarEmail();
   const telefoneCerto = verificarTelefone();
@@ -485,4 +487,4 @@ campoCriancas.addEventListener("input", function () {
 atualizarPreco();
 atualizarContador();
 desenharLista();
-
+ 
