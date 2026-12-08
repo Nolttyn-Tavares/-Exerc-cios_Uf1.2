@@ -75,7 +75,7 @@ function validarHora(hora){
 }
 
 function numeroDePessoasValido(numero){
-  if(numero<1 ||numero>MAXIMO_PESSOAS){
+  if(numero<1 ||numero>MAXIMO_PESSOAS || Number.isNaN(numero)){
   return  `o numero de pessoas deve estar entre 1 e ${MAXIMO_PESSOAS
 
   }`
@@ -131,9 +131,8 @@ function erroDoCampo(campo){
   }
 }
 function validarCampo(campo) {
+  const erro= erroDoCampo(campo);
   const paragrafoErro = document.querySelector(`#erro-${campo.id}`);
-
-  let erro = ""; // TODO: coloque aqui a lógica que define a mensagem de erro
 
   paragrafoErro.textContent = erro;
 
@@ -183,3 +182,21 @@ formulario.addEventListener("submit", (evento) => {
 
   console.log("Formulario enviado com sucesso!");
 });
+
+function calcularSinal(numeroPessoas){
+  if(numeroPessoas >=PESSOA_COM_SINAL){
+    const sinal=numeroPessoas * SINAL_POR_PESSOA;
+    return sinal;
+} return 0;
+
+}
+function atualizarSinal(){
+  if(validarCampo(campoNumeroPessoas)!==""){
+    textoSinal.textContent("-");
+    return;
+  }
+
+
+textoSinal.textContent=calcularSinal(campoNumeroPessoas.value);
+return
+}

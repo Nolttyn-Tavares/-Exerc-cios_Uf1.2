@@ -145,30 +145,39 @@ function validarAdultos(valor) {
 }
 
 // crincas e adultos juntos nao podem passar de 10
-function validarCriancas(valor, valorAdultos) {
-  if (valor.trim() === "") {
+function validarCriancas(valor) {
 
+  // se estiver vazio
+  if (valor.trim() === "") {
     return "Escrevam o número de crianças (pode ser 0).";
   }
+
   const numero = Number(valor);
+
   if (!Number.isInteger(numero)) {
-
-    return "O número de crianças tem de ser inteiro .";
+    return "O número de crianças tem de ser inteiro.";
   }
-  if (numero < 0 || numero > MAXIMO_PESSOAS) {
 
+  if (numero < 0 || numero > MAXIMO_PESSOAS) {
     return "O número de crianças tem de ser entre 0 e 10.";
   }
-  // ira somar se tudo estiver ok
-  if (validarAdultos(valorAdultos) === "") {
 
-    const soma = Number(valorAdultos) + numero;
+  // verificar a soma de adultos e crianças
+  if (validarAdultos(campoAdultos.value) === "") {
+
+    const soma = Number(campoAdultos.value) + numero;
+
     if (soma > MAXIMO_PESSOAS) {
-      return "Soma de adultos e criancas nao pode passar de 10.";
+      return "A soma de adultos e crianças não pode passar de 10.";
     }
   }
+
   return "";
 }
+  
+
+
+
 
 //ponto de encontro
 function validarEncontro(valor) {
@@ -447,12 +456,12 @@ formulario.addEventListener("submit", function (evento) {
   atualizarContador();
 });
 
-// -usar o blur para validar o campo enquanto digita
-campoNome.addEventListener("blur", verificarNome)
+// -usar o blur para validar o campo logo ao sair
+      campoNome.addEventListener("blur", verificarNome)
 
 campoEmail.addEventListener("blur", verificarEmail)
 
-campoTelefone.addEventListener("blur", verificarTelefone)
+  campoTelefone.addEventListener("blur", verificarTelefone)
 
 campoData.addEventListener("blur", verificarData)
 

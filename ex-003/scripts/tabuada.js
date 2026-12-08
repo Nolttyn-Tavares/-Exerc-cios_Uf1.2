@@ -1,4 +1,4 @@
-// Função 1: Pedir número 
+//  Pedir número 
 function pedirnumeroDe1a10() {
   let numero = 0;
 
@@ -23,7 +23,7 @@ function pedirnumeroDe1a10() {
   return numero;
 }
 
-// Função 2: Mostrar tabuada (for loop)
+// Mostrar tabuada ( usando o for loop)
 function mostrarTabuada(numero) {
   console.log(`Tabuada de ${numero}:`);
   for (let i = 1; i <= 10; i++) {
@@ -31,7 +31,7 @@ function mostrarTabuada(numero) {
   }
 }
 
-// Função 3: Somar tabuada (return da soma)
+// Somar tabuada que vai retomar a soma 
 function somarTabuada(numero) {
   let soma = 0;
   for (let i = 1; i <= 10; i++) {
@@ -40,7 +40,7 @@ function somarTabuada(numero) {
   return soma;
 }
 
-// Função 4: Mostrar resultados pares ( usando continue)
+// Mostrar resultados pares usando click
 function mostraResultadosPares(numeros) {
   console.log(`Resultados pares da tabuada de ${numeros}:`);
   for (let i = 1; i <= 10; i++) {
@@ -49,15 +49,15 @@ function mostraResultadosPares(numeros) {
     if (resultado % 2 !== 0) {
       continue;
     }
-    // Se for par, mostra na console
+    // Se for par vai ser mostrado na console
     console.log(`${numeros}x${i}=${resultado}`);
   }
 }
 
-// 1. Perguntar ao utilizador
+//  perguntar o numero ao utilizador
 const n = pedirnumeroDe1a10();
 
-// 2. Verificar se não foi cancelado (0) e executar as outras funções
+//  Verificar se não foi cancelado (0) e executar as outras funções
 if (n !== 0) {
   mostrarTabuada(n);
 
