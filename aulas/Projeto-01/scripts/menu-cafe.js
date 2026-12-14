@@ -1,35 +1,32 @@
 
 const Desconto_Cartao = 5;
 
-const menu = [
-    {
-        codigo: 1, 
-        nome: "cafe expresso",
-        preco: 50,
-        disponivel: true,
-    },
+//async...await
+async function carregarDados(){
+  //fazer pedido e esperar por uma resposta e so enatao utilizar os dados
 
-    {
-        codigo: 2, 
-        nome: "chá",
-        preco: 80,
-        disponivel: true,
-    },
-    
-   {
-        codigo: 3, 
-        nome: "capuccino",
-        preco: 120,
-        disponivel: true, 
-    },
+  const dados= await fetch("dados/menu.json").then(async(resposta)=>{
+    if(resposta.ok&& resposta.status===200){
+      return await resposta.json();
+    }
+else { console.log ("ocorreu um erro ao tentar carregar o menu")
+  return;
+}
+  });
+return dados;
 
-    {
-        codigo: 4, 
-        nome: "Latte",
-        preco: 150,
-        disponivel: true,
-    },
-];
+}
+
+const resultado=carregarDados();
+let menu=[];
+resultado.then((res)=>{
+  console.log({res});
+  menu=res.menu;
+  desenharMenu();
+});
+
+
+
 
 // devolve o produto do menu 
 function procurarProduto(menu, codigo) {

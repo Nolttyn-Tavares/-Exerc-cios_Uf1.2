@@ -1,0 +1,36 @@
+{
+    "cafe":"cafe Morabezza",
+    "moeda":"ECV",
+    "atualizadoEm":"10/12/2026",
+    "menu":[
+
+        {
+            "codigo":1,
+            "nome":"cafe",
+            "preco":50,
+            "disponivel":true
+
+
+        },
+
+        {
+            "codigo":2,
+            "nome":"capuccino",
+            "preco":100,
+            "disponivel":false
+        },
+        {
+            "codigo":3,
+            "nome":"chocolate Quente",
+            "preco":75,
+            "disponivel":true
+
+        },{
+
+            "codigo":4,
+            "nome":"cha",
+            "preco":50,
+            "disponivel":true
+        }
+    ]
+}

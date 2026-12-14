@@ -68,3 +68,5 @@ if (n !== 0) {
 } else {
   console.log("O utilizador cancelou a operação.");
 }
+
+

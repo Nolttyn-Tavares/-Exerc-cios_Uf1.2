@@ -3,6 +3,7 @@ const PESSOA_COM_SINAL = 5;
 const SINAL_POR_PESSOA = 200;
 const MAXIMO_OSERVACOES = 150;
 
+const reservas=[];
 const formulario = document.querySelector("#reserva");
 const campoNome = document.querySelector("#nome");
 const campoTelefone = document.querySelector("#telefone");
@@ -179,6 +180,10 @@ formulario.addEventListener("submit", (evento) => {
   if (!validarFormulario()) {
     return;
   }
+  guardarReserva();
+  console.log()
+
+  
 
   console.log("Formulario enviado com sucesso!");
 });
@@ -192,7 +197,7 @@ function calcularSinal(numeroPessoas){
 }
 function atualizarSinal(){
   if(validarCampo(campoNumeroPessoas)!==""){
-    textoSinal.textContent("-");
+    textoSinal.textContent="-";
     return;
   }
 
@@ -200,3 +205,75 @@ function atualizarSinal(){
 textoSinal.textContent=calcularSinal(campoNumeroPessoas.value);
 return
 }
+
+
+campoNumeroPessoas.addEventListener("input",atualizarSinal);
+
+function guardarReserva(){
+  const numPessoas=Number(campoNumeroPessoas.value);
+
+  const reserva ={
+    nome:campoNome.value.trim(),
+    telefone:campoTelefone.value.trim(),
+    data:campoData.value,
+    hora:campoHora.value,
+    numeroPessas:numPessoas,
+    email:campoEmail.value.trim(),
+    observacoes: campoObservacoes.value.trim(),
+    sinal:calcularSinal(numPessoas)
+  }
+  semReservas.push(reserva);
+ limparFormulario();
+ 
+
+
+}                                                                    
+
+ function limparFormulario(){
+  formulario.reset();
+  atualizarSinal();
+
+
+}
+
+function formatarData(data){
+  return`${data.slice(8, 9)}/${data.slice(5, 7)}/${data.slice(0, 4)}`
+
+}
+
+  console.log(formatarData("2026-12-09"));
+
+function criarItemReserva(reserva){
+  const item=document.createElement("li");
+  //operador ternario:consicao?"valor se for verdade":valor se for falso 
+  
+  //exemplo:3<4? "verdade":"falso"
+
+  const palavraPessoa=  reserva.numeroPessoas===1 ? "pessoas":"pessoas";
+  const texto=document.createElement("span");
+texto.className="reserva-texto";
+texto.textContent=`${formatarData(reserva.Data)}-${reserva.hora}:
+${reserva.nome}(${reserva.numeroPessoas} ${palavraPessoa})`;
+
+if (semReservas.observacoes !==""){
+  const notas= document.createElement("small");
+  notas.textContent=reserva.observacoes;
+  item.appendChild(notas);
+
+}
+item.append(texto);
+return item;
+
+}
+
+function desenharReservas(){
+  listaReservas.innerHTML="";
+
+  for (const reserva of reservas){
+    listaReservas.append(criarItemReserva(reserva));
+  }
+  semReservas.hidden=reservas.length>0;
+
+  
+}
+
